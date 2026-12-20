@@ -1,0 +1,50 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-inherited-schema.json",
+  "onboarding": false,
+  "requireConfig": "optional",
+  "extends": [
+    "config:best-practices",
+    ":semanticCommitsDisabled"
+  ],
+  "timezone": "Europe/Zurich",
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "groupName": "all dependencies",
+  "separateMajorMinor": false,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 6am on tuesday"
+    ]
+  },
+  "postUpdateOptions": [
+    "gomodTidy",
+    "gomodUpdateImportPaths"
+  ],
+  "pinDigests": true,
+  "platformAutomerge": false,
+  "automerge": false,
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)Makefile$/"
+      ],
+      "matchStrings": [
+        "(?<depName>github\\.com/[^\\s@/]+/[^\\s@/]+)(?:/[^\\s@]*)?@(?<currentValue>v\\d[^\\s]*)"
+      ],
+      "datasourceTemplate": "go"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)Makefile$/"
+      ],
+      "matchStrings": [
+        "uvx (?<depName>[\\w.-]+)@(?<currentValue>\\d[^\\s]*)"
+      ],
+      "datasourceTemplate": "pypi"
+    }
+  ]
+}
