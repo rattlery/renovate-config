@@ -25,6 +25,17 @@
   "pinDigests": true,
   "platformAutomerge": false,
   "automerge": false,
+  "packageRules": [
+    {
+      "description": [
+        "Public repos check that pull request titles are Conventional Commits."
+      ],
+      "matchRepositories": [
+        "rattlery/{rtly,core,action,seeds,toolchain,homebrew-tap}"
+      ],
+      "semanticCommits": "enabled"
+    }
+  ],
   "customManagers": [
     {
       "customType": "regex",
