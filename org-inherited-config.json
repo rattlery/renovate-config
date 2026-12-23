@@ -34,7 +34,7 @@
         "Public repos check that pull request titles are Conventional Commits."
       ],
       "matchRepositories": [
-        "rattlery/{rtly,core,action,seeds,toolchain,homebrew-tap}"
+        "rattlery/{rtly,core,action,seeds,toolchain,homebrew-tap,renovate-config}"
       ],
       "semanticCommits": "enabled"
     }

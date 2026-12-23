@@ -2,5 +2,8 @@
 
 gate:
 	npx --yes --package renovate -- renovate-config-validator --strict org-inherited-config.json rattle.json
-	markdownlint-cli2 --config .config/markdownlint.jsonc "**/*.md"
-	typos --config .config/typos.toml
+	uvx --from actionlint-py==1.7.12.25 actionlint
+	uvx zizmor@1.33.1 --pedantic .github
+	uvx yamllint@1.38.0 --strict --config-file .config/yamllint.yml .
+	npx --yes markdownlint-cli2@0.23.3 --config .config/markdownlint.jsonc "**/*.md" "#node_modules"
+	uvx typos@1.50.3 --config .config/typos.toml

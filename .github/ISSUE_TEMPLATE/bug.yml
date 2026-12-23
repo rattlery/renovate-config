@@ -1,0 +1,11 @@
+name: Bug report
+description: A preset does not work as documented
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Your Renovate config, what you expected and what you got.
+    validations:
+      required: true
