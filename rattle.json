@@ -1,0 +1,23 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "description": [
+    "Update bazel_dep lines for Rattlery packages from the Rattlery Bazel registry."
+  ],
+  "packageRules": [
+    {
+      "description": [
+        "Rattlery modules resolve from the Rattlery registry."
+      ],
+      "matchManagers": [
+        "bazel-module"
+      ],
+      "matchPackageNames": [
+        "/^rtly_/"
+      ],
+      "registryUrls": [
+        "https://rattlery.dev/bcr"
+      ],
+      "groupName": "Rattlery packages"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-inherited-schema.json",
+  "description": [
+    "Every rattlery repo inherits this file."
+  ],
+  "onboarding": false,
+  "requireConfig": "optional",
+  "extends": [
+    "config:best-practices",
+    ":semanticCommitsDisabled"
+  ],
+  "timezone": "Europe/Zurich",
+  "schedule": [
+    "before 6am on monday"
+  ],
+  "groupName": "all dependencies",
+  "separateMajorMinor": false,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": [
+      "before 6am on tuesday"
+    ]
+  },
+  "postUpdateOptions": [
+    "gomodTidy",
+    "gomodUpdateImportPaths"
+  ],
+  "pinDigests": true,
+  "platformAutomerge": false,
+  "automerge": false,
+  "packageRules": [
+    {
+      "description": [
+        "Public repos check that pull request titles are Conventional Commits."
+      ],
+      "matchRepositories": [
+        "rattlery/{rtly,core,action,seeds,toolchain,homebrew-tap,renovate-config}"
+      ],
+      "semanticCommits": "enabled"
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)Makefile$/"
+      ],
+      "matchStrings": [
+        "(?<depName>github\\.com/[^\\s@/]+/[^\\s@/]+)(?:/[^\\s@]*)?@(?<currentValue>v\\d[^\\s]*)"
+      ],
+      "datasourceTemplate": "go"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)Makefile$/"
+      ],
+      "matchStrings": [
+        "uvx (?<depName>[\\w.-]+)@(?<currentValue>\\d[^\\s]*)"
+      ],
+      "datasourceTemplate": "pypi"
+    }
+  ]
+}
