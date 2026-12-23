@@ -1,5 +1,8 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-inherited-schema.json",
+  "description": [
+    "Every rattlery repo inherits this file."
+  ],
   "onboarding": false,
   "requireConfig": "optional",
   "extends": [
