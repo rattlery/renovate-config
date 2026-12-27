@@ -59,6 +59,17 @@
         "uvx (?<depName>[\\w.-]+)@(?<currentValue>\\d[^\\s]*)"
       ],
       "datasourceTemplate": "pypi"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^\\.github/workflows/[^/]+\\.ya?ml$/"
+      ],
+      "matchStrings": [
+        "GOLANGCI_VERSION: (?<currentValue>v\\S+)\\s+GOLANGCI_SHA256: (?<currentDigest>[a-f0-9]{64})"
+      ],
+      "depNameTemplate": "golangci/golangci-lint",
+      "datasourceTemplate": "github-release-attachments"
     }
   ]
 }
