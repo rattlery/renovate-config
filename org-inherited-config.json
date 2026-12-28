@@ -11,14 +11,14 @@
   ],
   "timezone": "Europe/Zurich",
   "schedule": [
-    "before 6am on monday"
+    "* * * * 1"
   ],
   "groupName": "all dependencies",
   "separateMajorMinor": false,
   "lockFileMaintenance": {
     "enabled": true,
     "schedule": [
-      "before 6am on tuesday"
+      "* * * * 2"
     ]
   },
   "postUpdateOptions": [
