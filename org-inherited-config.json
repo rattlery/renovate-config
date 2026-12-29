@@ -34,7 +34,7 @@
         "Public repos check that pull request titles are Conventional Commits."
       ],
       "matchRepositories": [
-        "rattlery/{rtly,core,action,seeds,toolchain,homebrew-tap,renovate-config}"
+        "rattlery/{rtly,core,action,seeds,toolchain,homebrew-tap,renovate-config,editors}"
       ],
       "semanticCommits": "enabled"
     },
@@ -82,6 +82,17 @@
       ],
       "depNameTemplate": "golangci/golangci-lint",
       "datasourceTemplate": "github-release-attachments"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/(^|/)rtly\\.version$/"
+      ],
+      "matchStrings": [
+        "(?<currentValue>v\\d+\\.\\d+\\.\\d+)"
+      ],
+      "depNameTemplate": "rattlery/rtly",
+      "datasourceTemplate": "github-releases"
     }
   ]
 }
